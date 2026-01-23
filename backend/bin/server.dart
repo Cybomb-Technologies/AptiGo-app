@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 import 'package:shelf/shelf.dart';
 import 'package:shelf/shelf_io.dart' as io;
@@ -7,6 +8,24 @@ import 'package:mongo_dart/mongo_dart.dart';
 import 'package:mailer/mailer.dart';
 import 'package:mailer/smtp_server.dart';
 import 'config.dart';
+
+// Helper to load .env manually
+Map<String, String> loadEnv() {
+  final env = <String, String>{};
+  final file = File('.env');
+  if (file.existsSync()) {
+    final lines = file.readAsLinesSync();
+    for (var line in lines) {
+      line = line.trim();
+      if (line.isEmpty || line.startsWith('#')) continue;
+      final parts = line.split('=');
+      if (parts.length >= 2) {
+        env[parts[0].trim()] = parts.sublist(1).join('=').trim();
+      }
+    }
+  }
+  return env;
+}
 
 // Middleware for CORS
 Middleware corsMiddleware() {
@@ -28,9 +47,25 @@ Middleware corsMiddleware() {
 }
 
 void main() async {
+  // Load environment variables
+  final env = loadEnv();
+  final appEnv = env['APP_ENV']?.toLowerCase() ?? 'local';
+  final mongoUri = appEnv == 'production' || appEnv == 'live' 
+      ? env['MONGO_URI_LIVE'] 
+      : env['MONGO_URI_LOCAL'];
+
+  if (mongoUri == null || mongoUri.isEmpty) {
+    print("ERROR: MongoDB URI not found in .env for environment: $appEnv");
+    return;
+  }
+
+  print("DEBUG: Starting server in $appEnv mode...");
+  print("DEBUG: Connecting to Database...");
+
   // 1. Connect to Database
-  final db = await Db.create("mongodb://127.0.0.1:27017/aptitude");
+  final db = await Db.create(mongoUri);
   await db.open();
+  print("DEBUG: Connected to MongoDB at $mongoUri");
 
   // 2. Initialize Admin/Test User if needed
   final collection = db.collection('users');

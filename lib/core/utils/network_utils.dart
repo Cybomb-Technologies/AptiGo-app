@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 
 class NetworkUtils {
-  // Flag to switch between production and development
+  /// Flag to switch between production and development.
+  /// Set this to [true] for production, [false] for local development.
   static const bool isProduction = false;
-  // static const bool isProduction = true;
 
   // Live production URL
   static const String _liveBaseUrl = 'https://api.cybomb.com'; // Replace with actual live URL when available
@@ -22,8 +22,11 @@ class NetworkUtils {
       return _localWebUrl;
     } else {
       // For Android Emulator, use 10.0.2.2.
-      // For physical devices, you might need your machine's local IP.
+      // For physical devices, you might need your machine's local IP, e.g., 'http://192.168.1.5:8080'
       return _localMobileUrl;
     }
   }
+
+  /// Helpful getter to check current environment
+  static String get currentEnvironment => isProduction ? 'Production' : 'Local';
 }
