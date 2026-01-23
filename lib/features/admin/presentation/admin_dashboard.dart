@@ -22,7 +22,6 @@ class _AdminDashboardState extends State<AdminDashboard> {
     super.initState();
     _loadStats();
   }
-
   Future<void> _loadStats() async {
     try {
       final userResponse = await _apiService.getAllUsers();
@@ -36,12 +35,14 @@ class _AdminDashboardState extends State<AdminDashboard> {
           
           // Get 5 most recent users
           _recentUsers = users.reversed.take(5).toList();
-          
-          _isLoading = false;
         });
       }
     } catch (e) {
-      if (mounted) setState(() => _isLoading = false);
+      debugPrint("ERROR: Loading Admin Stats: $e");
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
     }
   }
 
