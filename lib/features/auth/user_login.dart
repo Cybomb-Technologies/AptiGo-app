@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import '../../core/api.dart';
@@ -21,12 +22,14 @@ class _UserLoginScreenState extends State<UserLoginScreen> {
   final _apiService = ApiService();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  final GoogleSignIn _googleSignIn = GoogleSignIn();
+  final GoogleSignIn _googleSignIn = GoogleSignIn(
+    serverClientId: dotenv.env['GOOGLE_CLIENT_ID'],
+  );
   bool _obscurePassword = true;
 
   void _handleLogin() async {
     try {
-      final response = await _apiService.login(_emailController.text, _passwordController.text);
+      final response = await _apiService.login(_emailController.text.trim(), _passwordController.text);
       final userData = response.data;
 
       if (mounted) {
@@ -87,6 +90,8 @@ class _UserLoginScreenState extends State<UserLoginScreen> {
       final String email = account.email;
       final String name = account.displayName ?? "Google User";
       final String googleId = account.id;
+
+      print("DEBUG - UserLoginScreen/_handleGoogleAuth : Account Retrieved - Email: $email, Name: $name, GoogleID: $googleId");
 
       final response = isLogin 
           ? await _apiService.googleLogin(email, name, googleId)

@@ -1,11 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'utils/network_utils.dart';
 
 class ApiService {
 
   final Dio _dio = Dio(BaseOptions(
-    // Use localhost for web and 10.0.2.2 for mobile emulators
-    baseUrl: kIsWeb ? 'http://localhost:8080' : 'http://10.0.2.2:8080',
+    baseUrl: NetworkUtils.baseUrl,
     headers: {'Content-Type': 'application/json'},
   ));
 
@@ -198,15 +198,15 @@ class ApiService {
   }
 
   Future<Response> googleLogin(String email, String name, String googleId) async {
-    print("DEBUG - ApiService/googleLogin : Attempting Google login for $email");
-    try {
-      final response = await _dio.post('/auth/google-login', data: {
-        'email': email,
-        'name': name,
-        'googleId': googleId,
-      });
-      print("DEBUG - ApiService/googleLogin : Success - ${response.statusCode}");
-      return response;
+      print("DEBUG - ApiService/googleLogin : Attempting Google login for $email with ID $googleId and Name $name");
+      try {
+        final response = await _dio.post('/auth/google-login', data: {
+          'email': email,
+          'name': name,
+          'googleId': googleId,
+        });
+        print("DEBUG - ApiService/googleLogin : Success - Status: ${response.statusCode}, Data: ${response.data}");
+        return response;
     } on DioException catch (e) {
       print("DEBUG - ApiService/googleLogin : Error - ${e.message}");
       rethrow;
@@ -214,14 +214,14 @@ class ApiService {
   }
 
   Future<Response> googleSignup(String email, String name, String googleId) async {
-    print("DEBUG - ApiService/googleSignup : Attempting Google signup for $email");
+    print("DEBUG - ApiService/googleSignup : Attempting Google signup for $email with ID $googleId and Name $name");
     try {
       final response = await _dio.post('/auth/google-signup', data: {
         'email': email,
         'name': name,
         'googleId': googleId,
       });
-      print("DEBUG - ApiService/googleSignup : Success - ${response.statusCode}");
+      print("DEBUG - ApiService/googleSignup : Success - Status: ${response.statusCode}, Data: ${response.data}");
       return response;
     } on DioException catch (e) {
       print("DEBUG - ApiService/googleSignup : Error - ${e.message}");
@@ -236,7 +236,7 @@ class ApiService {
       print("DEBUG - ApiService/forgotPassword : Success - ${response.statusCode}");
       return response;
     } on DioException catch (e) {
-      print("DEBUG - ApiService/forgotPassword : Error - ${e.message}");
+      print("DEBUG - ApiService/forgotPassword : Error - ${e.message} | Data: ${e.response?.data}");
       rethrow;
     }
   }
@@ -251,7 +251,7 @@ class ApiService {
       print("DEBUG - ApiService/verifyOtp : Success - ${response.statusCode}");
       return response;
     } on DioException catch (e) {
-      print("DEBUG - ApiService/verifyOtp : Error - ${e.message}");
+      print("DEBUG - ApiService/verifyOtp : Error - ${e.message} | Data: ${e.response?.data}");
       rethrow;
     }
   }
@@ -267,7 +267,7 @@ class ApiService {
       print("DEBUG - ApiService/resetPassword : Success - ${response.statusCode}");
       return response;
     } on DioException catch (e) {
-      print("DEBUG - ApiService/resetPassword : Error - ${e.message}");
+      print("DEBUG - ApiService/resetPassword : Error - ${e.message} | Data: ${e.response?.data}");
       rethrow;
     }
   }

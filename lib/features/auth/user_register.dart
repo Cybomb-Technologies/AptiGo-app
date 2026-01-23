@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import '../../core/api.dart';
@@ -18,17 +19,22 @@ class _UserRegisterScreenState extends State<UserRegisterScreen> {
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  final GoogleSignIn _googleSignIn = GoogleSignIn();
+  final GoogleSignIn _googleSignIn = GoogleSignIn(
+    serverClientId: dotenv.env['GOOGLE_CLIENT_ID'],
+  );
   bool _obscurePassword = true;
 
   void _handleRegister() async {
     try {
       final response = await _apiService.register(
         _nameController.text,
-        _emailController.text,
+        _emailController.text.trim(),
         _passwordController.text,
       );
       if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(response.data['message'])),
+        );
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(response.data['message'])),
         );
@@ -59,6 +65,8 @@ class _UserRegisterScreenState extends State<UserRegisterScreen> {
       final String email = account.email;
       final String name = account.displayName ?? "Google User";
       final String googleId = account.id;
+
+      print("DEBUG - UserRegisterScreen/_handleGoogleSignup : Account Retrieved - Email: $email, Name: $name, GoogleID: $googleId");
 
       final response = await _apiService.googleSignup(email, name, googleId);
       final userData = response.data;

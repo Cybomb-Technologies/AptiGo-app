@@ -1,8 +1,31 @@
 import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
 import 'package:shelf/shelf.dart';
 import 'package:shelf/shelf_io.dart' as io;
 import 'package:shelf_router/shelf_router.dart';
 import 'package:mongo_dart/mongo_dart.dart';
+import 'package:mailer/mailer.dart';
+import 'package:mailer/smtp_server.dart';
+import 'config.dart';
+
+// Helper to load .env manually
+Map<String, String> loadEnv() {
+  final env = <String, String>{};
+  final file = File('.env');
+  if (file.existsSync()) {
+    final lines = file.readAsLinesSync();
+    for (var line in lines) {
+      line = line.trim();
+      if (line.isEmpty || line.startsWith('#')) continue;
+      final parts = line.split('=');
+      if (parts.length >= 2) {
+        env[parts[0].trim()] = parts.sublist(1).join('=').trim();
+      }
+    }
+  }
+  return env;
+}
 
 // Middleware for CORS
 Middleware corsMiddleware() {
@@ -24,9 +47,25 @@ Middleware corsMiddleware() {
 }
 
 void main() async {
+  // Load environment variables
+  final env = loadEnv();
+  final appEnv = env['APP_ENV']?.toLowerCase() ?? 'local';
+  final mongoUri = appEnv == 'production' || appEnv == 'live' 
+      ? env['MONGO_URI_LIVE'] 
+      : env['MONGO_URI_LOCAL'];
+
+  if (mongoUri == null || mongoUri.isEmpty) {
+    print("ERROR: MongoDB URI not found in .env for environment: $appEnv");
+    return;
+  }
+
+  print("DEBUG: Starting server in $appEnv mode...");
+  print("DEBUG: Connecting to Database...");
+
   // 1. Connect to Database
-  final db = await Db.create("mongodb://127.0.0.1:27017/aptitude");
+  final db = await Db.create(mongoUri);
   await db.open();
+  print("DEBUG: Connected to MongoDB at $mongoUri");
 
   // 2. Initialize Admin/Test User if needed
   final collection = db.collection('users');
@@ -58,7 +97,7 @@ void main() async {
   // --- AUTH ROUTES ---
   router.post('/auth/register', (Request request) async {
     final payload = jsonDecode(await request.readAsString());
-    final email = payload['email'];
+    final email = (payload['email'] as String?)?.trim();
     print("DEBUG: Register attempt for $email");
 
     final existing = await db.collection('users').findOne(where.eq('email', email));
@@ -80,7 +119,7 @@ void main() async {
   router.post('/auth/login', (Request request) async {
     final body = await request.readAsString();
     final payload = jsonDecode(body);
-    final email = payload['email'];
+    final email = (payload['email'] as String?)?.trim();
     print("DEBUG: Login attempt for $email");
 
     final user = await db.collection('users').findOne(where.eq('email', email));
@@ -404,9 +443,10 @@ void main() async {
   // --- GOOGLE AUTH & PASSWORD RESET ---
   router.post('/auth/google-login', (Request request) async {
     final payload = jsonDecode(await request.readAsString());
-    final email = payload['email'];
+    final email = (payload['email'] as String?)?.trim();
     final name = payload['name'];
     final googleId = payload['googleId'];
+    print("DEBUG: Google Login Payload - Email: $email, Name: $name, ID: $googleId");
 
     var user = await db.collection('users').findOne(where.eq('email', email));
 
@@ -428,7 +468,8 @@ void main() async {
 
   router.post('/auth/google-signup', (Request request) async {
     final payload = jsonDecode(await request.readAsString());
-    final email = payload['email'];
+    final email = (payload['email'] as String?)?.trim();
+    print("DEBUG: Google Signup Payload - Email: $email");
     
     final existing = await db.collection('users').findOne(where.eq('email', email));
     if (existing != null) {
@@ -438,80 +479,146 @@ void main() async {
     payload['signupSource'] = 'google';
     payload['role'] = 'user';
     await db.collection('users').insertOne(payload);
+    print("DEBUG: Google User Created - $email");
     final user = await db.collection('users').findOne(where.eq('email', email));
     return Response.ok(jsonEncode(user), headers: {'content-type': 'application/json'});
   });
 
   router.post('/auth/forgot-password', (Request request) async {
     final payload = jsonDecode(await request.readAsString());
-    final email = payload['email'];
+    final email = (payload['email'] as String?)?.trim();
     final user = await db.collection('users').findOne(where.eq('email', email));
     
-    if (user == null) {
-      return Response.notFound(jsonEncode({'error': 'Email not found'}));
-    }
+    print("----------------------------------------------------------------");
+    print("DEBUG: Password - STEP 1: Request received for Password Reset for: $email");
 
-    // Generate a 6-digit OTP (Static for now, but logged for demo)
-    final otp = "123456"; 
+    if (user == null) {
+      print("DEBUG: Password - STEP 2: [FAILURE] Email $email not found in database.");
+      print("DEBUG: Password - ----------------------------------------------------------------");
+      return Response.notFound(jsonEncode({'error': 'Email not found'}));
+    } 
+    print("DEBUG: Password - STEP 2: [SUCCESS] User found in database: ${user['_id']}");
+
+    // Generate a random 6-digit OTP
+    final otp = (100000 + Random().nextInt(900000)).toString(); 
+    print("DEBUG: Password - STEP 3: Generated Random OTP: $otp");
+
     await db.collection('users').updateOne(
       where.eq('email', email),
       modify.set('otpCode', otp).set('otpExpiry', DateTime.now().add(const Duration(minutes: 10)).toIso8601String())
     );
+    print("DEBUG: Password - STEP 4: [SUCCESS] OTP saved to database for user.");
 
-    print("--------------------------------------------------");
-    print("EMAIL SERVICE SIMULATION");
-    print("FROM: meenakshi.s@cybomb.com (Noreply)");
-    print("TO: $email");
-    print("SUBJECT: Your Password Reset OTP");
-    print("BODY: Hello, your OTP code is $otp. It is valid for 10 minutes.");
-    print("--------------------------------------------------");
+    // Real Email Sending
+    // Real Email Sending
+    // check config.dart for credentials
+    if (smtpPassword == 'INSERT_YOUR_PASSWORD_HERE') {
+      print("DEBUG: Password - ERROR: Password not set in bin/config.dart");
+      return Response.internalServerError(body: jsonEncode({'error': 'Server Misconfigured: Password not set'}));
+    }
+    
+    print("DEBUG: Password - STEP 5: Configuring SMTP Server with user: $smtpEmail");
+    // Note: If using non-gmail, switch to SmtpServer(host, port: port)
+    final smtpServer = gmail(smtpEmail, smtpPassword); 
 
-    return Response.ok(jsonEncode({'message': 'OTP sent to $email'}));
+
+    final message = Message()
+      ..from = Address('meenakshi.s@cybomb.com', 'Aptigo Support')
+      ..recipients.add(email)
+      ..subject = 'Your Password Reset OTP'
+      ..text = 'Hello,\n\nYour OTP code is $otp.\n\nIt is valid for 10 minutes.\n\nRegards,\nAptigo Team';
+
+    print("DEBUG: Password - STEP 6: Attempting to send email to $email...");
+    try {
+      final sendReport = await send(message, smtpServer);
+      print("DEBUG: Password - STEP 7: [SUCCESS] Email sent successfully!");
+      print('DEBUG: Password - SMTP Report: ' + sendReport.toString());
+      print("DEBUG: Password - ----------------------------------------------------------------");
+      return Response.ok(jsonEncode({'message': 'OTP sent to $email'}),
+          headers: {'content-type': 'application/json'});
+    } catch (e) {
+      print("DEBUG: Password - STEP 7: [FAILURE] Email sending failed.");
+      print("DEBUG: Password - ERROR DETAILS: " + e.toString());
+      print("DEBUG: Password - FALLBACK OTP LOG (for testing): $otp"); 
+      print("DEBUG: Password - ----------------------------------------------------------------");
+      
+      // Return specific error if auth failed
+      if (e.toString().contains("Authentication Failed")) {
+          return Response.internalServerError(body: jsonEncode({'error': 'Server Email Auth Failed. Check App Password.'}));
+      }
+      return Response.internalServerError(body: jsonEncode({'error': 'Failed to send OTP. Check server logs.'}));
+    }
   });
 
   router.post('/auth/verify-otp', (Request request) async {
     final payload = jsonDecode(await request.readAsString());
-    final email = payload['email'];
+    final email = (payload['email'] as String?)?.trim();
     final otp = payload['otp'];
 
+    print("----------------------------------------------------------------");
+    print("DEBUG: Password(Verify) - STEP 1: Request received for $email with Code: $otp");
+
     final user = await db.collection('users').findOne(where.eq('email', email));
-    if (user == null) return Response.notFound(jsonEncode({'error': 'User not found'}));
+    if (user == null) {
+        print("DEBUG: Password(Verify) - STEP 2: [FAILURE] User not found for $email");
+        print("----------------------------------------------------------------");
+        return Response.notFound(jsonEncode({'error': 'User not found'}));
+    }
+
+    print("DEBUG: Password(Verify) - STEP 2: [SUCCESS] User found. Stored Code: ${user['otpCode']} | Expiry: ${user['otpExpiry']}");
 
     if (user['otpCode'] == otp) {
       final expiryStr = user['otpExpiry'];
       if (expiryStr != null) {
         final expiry = DateTime.tryParse(expiryStr);
         if (expiry != null && DateTime.now().isAfter(expiry)) {
-          print("DEBUG: OTP verification failed - Expired for $email");
+          print("DEBUG: Password(Verify) - STEP 3: [FAILURE] OTP Expired. Current: ${DateTime.now()}, Expiry: $expiry");
+          print("----------------------------------------------------------------");
           return Response.forbidden(jsonEncode({'error': 'OTP expired', 'success': false}));
         }
       }
-      print("DEBUG: OTP verification success for $email");
-      return Response.ok(
-        jsonEncode({'message': 'OTP verified', 'success': true}),
-        headers: {'content-type': 'application/json'}
-      );
+      print("DEBUG: Password(Verify) - STEP 3: [SUCCESS] OTP Verified.");
+      print("----------------------------------------------------------------");
+      return Response.ok(jsonEncode({'message': 'OTP verified successfully', 'success': true}),
+          headers: {'content-type': 'application/json'});
     } else {
-      print("DEBUG: OTP verification failed - Invalid code for $email");
+      print("DEBUG: Password(Verify) - STEP 3: [FAILURE] OTP Mismatch. Provided: $otp, Stored: ${user['otpCode']}");
+      print("----------------------------------------------------------------");
       return Response.forbidden(jsonEncode({'error': 'Invalid OTP', 'success': false}));
     }
   });
 
   router.post('/auth/reset-password', (Request request) async {
     final payload = jsonDecode(await request.readAsString());
-    final email = payload['email'];
+    final email = (payload['email'] as String?)?.trim();
     final otp = payload['otp'];
     final newPassword = payload['password'];
 
+    print("----------------------------------------------------------------");
+    print("DEBUG: Password(Reset) - STEP 1: Request received for $email");
+    
     final user = await db.collection('users').findOne(where.eq('email', email));
-    if (user == null || user['otpCode'] != otp) {
-      return Response.forbidden(jsonEncode({'error': 'Invalid request or OTP'}));
+    
+    if (user != null) {
+        print("DEBUG: Password(Reset) - STEP 2: [SUCCESS] User found. Stored Code: ${user['otpCode']}");
+    } else {
+        print("DEBUG: Password(Reset) - STEP 2: [FAILURE] User NOT found.");
+        print("----------------------------------------------------------------");
+        return Response.forbidden(jsonEncode({'error': 'Invalid request'}));
+    }
+
+    if (user['otpCode'] != otp) {
+      print("DEBUG: Password(Reset) - STEP 3: [FAILURE] OTP Mismatch. Provided: $otp, Stored: ${user['otpCode']}");
+      print("----------------------------------------------------------------");
+      return Response.forbidden(jsonEncode({'error': 'Invalid OTP'}));
     }
 
     final expiryStr = user['otpExpiry'];
     if (expiryStr != null) {
       final expiry = DateTime.tryParse(expiryStr);
       if (expiry != null && DateTime.now().isAfter(expiry)) {
+         print("DEBUG: Password(Reset) - STEP 3: [FAILURE] OTP Expired.");
+         print("----------------------------------------------------------------");
         return Response.forbidden(jsonEncode({'error': 'OTP expired'}));
       }
     }
@@ -520,8 +627,11 @@ void main() async {
       where.eq('email', email),
       modify.set('password', newPassword).unset('otpCode').unset('otpExpiry')
     );
+    print("DEBUG: Password(Reset) - STEP 4: [SUCCESS] Password updated in DB. OTP Cleared.");
+    print("----------------------------------------------------------------");
 
-    return Response.ok(jsonEncode({'message': 'Password reset successfully'}));
+    return Response.ok(jsonEncode({'message': 'Password reset successfully'}), 
+        headers: {'content-type': 'application/json'});
   });
 
   router.post('/auth/change-password', (Request request) async {

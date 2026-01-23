@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/api.dart';
 import 'otp_verification_screen.dart';
+import 'package:dio/dio.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -19,7 +20,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
     setState(() => _isLoading = true);
     try {
-      await _apiService.forgotPassword(_emailController.text);
+      await _apiService.forgotPassword(_emailController.text.trim());
       if (mounted) {
         Navigator.push(
           context,
@@ -28,10 +29,27 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
         );
       }
+    } on DioException catch (e) {
+      String msg = "An error occurred.";
+      if (e.response?.statusCode == 404) {
+        msg = "Email address not found. Please register first.";
+      } else if (e.response?.statusCode == 500) {
+        // Checking if we have a specific error message from server
+        final serverMsg = e.response?.data['error'];
+        msg = serverMsg ?? "Server error. Could not send OTP.";
+      } else {
+        msg = e.response?.data['error'] ?? e.message ?? "Unknown error";
+      }
+      
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(msg), backgroundColor: Colors.red),
+        );
+      }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Email not found or error occurred.")),
+          SnackBar(content: Text("Error: $e"), backgroundColor: Colors.red),
         );
       }
     } finally {
