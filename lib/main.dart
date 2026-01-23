@@ -1,3 +1,6 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'core/services/flutter_push_notification_service.dart';
 import 'features/admin/presentation/admin_main_screen.dart';
 import 'features/main/presentation/user_main_screen.dart';
 import 'package:flutter/foundation.dart';
@@ -5,11 +8,24 @@ import 'package:flutter/material.dart';
 import 'core/data_repository.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_controller.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  await dotenv.load(fileName: ".env");
+
   await ThemeController.initialize();
-  
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+
+  await NotificationService().initialize();
+
   final repo = DataRepository();
   final userData = await repo.getUserSession();
   

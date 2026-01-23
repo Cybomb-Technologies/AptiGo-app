@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "372832237352",
+    "project_id": "aptigo-cybomb",
+    "storage_bucket": "aptigo-cybomb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:372832237352:android:80bd21c9b76a6b51a3021d",
+        "android_client_info": {
+          "package_name": "com.cybomb.aptigo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB9yHbOyWuVX_eSFGR_rpUwphoeomS3IgY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
