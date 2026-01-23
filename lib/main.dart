@@ -15,9 +15,24 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: ".env");
   await ThemeController.initialize();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform,);
-  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
-  await NotificationService().initialize();
+
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+    
+    // Only set background handler/initialize notifications if not web or if supported
+    if (!kIsWeb) {
+      FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+      await NotificationService().initialize();
+    } else {
+      print("DEBUG: Firebase initialized on Web. Skipping mobile notification setup.");
+    }
+  } catch (e) {
+    print("WARNING: Firebase Initialization Failed: $e");
+    // App continues so UI can render even if notifications fail
+  }
+
   final repo = DataRepository();
   final userData = await repo.getUserSession();
   runApp(MyApp(userData: userData));
@@ -59,7 +74,7 @@ class MyApp extends StatelessWidget {
   }
 
   Widget _getInitialScreen() {
-    if (kIsWeb) return const AdminMainScreen(userName: '');
+    if (kIsWeb) return const AdminMainScreen(userName: 'Admin');
     
     if (userData != null) {
       return UserMainScreen(
