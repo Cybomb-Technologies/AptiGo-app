@@ -40,20 +40,20 @@ class _LevelQuestionsScreenState extends State<LevelQuestionsScreen> {
     setState(() => _isLoading = true);
 
     // NEW: UI Parameter check
-    print("DEBUG: UI - Calling getQuestions with Topic: '${widget.topic}' and Level: '${widget.levelName}'");
+    //print("DEBUG: UI - Calling getQuestions with Topic: '${widget.topic}' and Level: '${widget.levelName}'");
 
     try {
       final response = await _apiService.getQuestions(widget.topic, widget.levelName);
 
-      print("DEBUG: UI - Response Status Code: ${response.statusCode}");
-      print("DEBUG: UI - Response Data Length: ${response.data.length}");
+      //print("DEBUG: UI - Response Status Code: ${response.statusCode}");
+      //print("DEBUG: UI - Response Data Length: ${response.data.length}");
 
       setState(() {
         _questions = response.data is List ? response.data : [];
         _isLoading = false;
       });
     } catch (e) {
-      print("DEBUG: UI ERROR - Failed to fetch: $e");
+      //print("DEBUG: UI ERROR - Failed to fetch: $e");
       setState(() => _isLoading = false);
     }
   }
@@ -141,7 +141,7 @@ class _LevelQuestionsScreenState extends State<LevelQuestionsScreen> {
                   _fetchQuestions(); 
                 }
               } catch (e) {
-                print("DEBUG: Error in UI during save -> $e");
+                //print("DEBUG: Error in UI during save -> $e");
               }
             },
             child: const Text("Save Question"),

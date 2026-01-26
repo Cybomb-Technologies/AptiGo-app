@@ -71,7 +71,7 @@ class _UserLevelQuestionsScreenState extends State<UserLevelQuestionsScreen> {
             _questions = [];
           }
           _isLoading = false;
-          print("DEBUG: Questions loaded, count: ${_questions.length}");
+          //print("DEBUG: Questions loaded, count: ${_questions.length}");
         });
 
         if (widget.type.toLowerCase() != 'test') {
@@ -81,7 +81,7 @@ class _UserLevelQuestionsScreenState extends State<UserLevelQuestionsScreen> {
         }
       }
     } catch (e) {
-      print("DEBUG: Error fetching questions: $e");
+      //print("DEBUG: Error fetching questions: $e");
       if (mounted) setState(() => _isLoading = false);
     }
   }

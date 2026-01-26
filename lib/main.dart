@@ -27,10 +27,10 @@ void main() async {
       FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
       await NotificationService().initialize();
     } else {
-      print("DEBUG: Firebase initialized on Web. Skipping mobile notification setup.");
+      //print("DEBUG: Firebase initialized on Web. Skipping mobile notification setup.");
     }
   } catch (e) {
-    print("WARNING: Firebase Initialization Failed: $e");
+    //print("WARNING: Firebase Initialization Failed: $e");
     // App continues so UI can render even if notifications fail
   }
 
@@ -60,11 +60,11 @@ class MyApp extends StatelessWidget {
             return Stack(
               children: [
                 child!, // This represents your screens (Login, Home, etc.)
-                Positioned(
-                  top: MediaQuery.of(context).padding.top + 64,
-                  right: 32,
-                  child: const FloatingThemeToggle(),
-                ),
+                // Positioned(
+                //   top: MediaQuery.of(context).padding.top + 64,
+                //   right: 32,
+                //   child: const FloatingThemeToggle(),
+                // ),
               ],
             );
           },
