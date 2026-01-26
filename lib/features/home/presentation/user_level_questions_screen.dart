@@ -111,6 +111,7 @@ class _UserLevelQuestionsScreenState extends State<UserLevelQuestionsScreen> {
   }
 
   void _showStartTestDialog() {
+    final theme = Theme.of(context);
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -134,7 +135,7 @@ class _UserLevelQuestionsScreenState extends State<UserLevelQuestionsScreen> {
                 Navigator.pop(context);
                 _pickTime();
               },
-              child: const Text("Timed", style: TextStyle(color: Colors.white)),
+              child: Text("Timed", style: TextStyle(color: theme.colorScheme.onError)),
             ),
           ],
         );
@@ -154,7 +155,7 @@ class _UserLevelQuestionsScreenState extends State<UserLevelQuestionsScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [1, 5, 10, 15, 30].map((e) => ListTile(
                 title: Text("$e Minutes"),
-                leading: const Icon(Icons.timer, color: Colors.blue),
+                leading: const Icon(Icons.timer, color: AppColors.info),
                 onTap: () {
                   Navigator.pop(context);
                   _startTest(timed: true, minutes: e);
@@ -391,7 +392,7 @@ class _UserLevelQuestionsScreenState extends State<UserLevelQuestionsScreen> {
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: modeColor,
-                  foregroundColor: Colors.white,
+                  foregroundColor: colorScheme.onPrimary, // Assuming onPrimary is high contrast
                 ),
                 onPressed: isTest
                     ? () => _confirmSubmitTest(colorScheme)
@@ -454,7 +455,7 @@ class _UserLevelQuestionsScreenState extends State<UserLevelQuestionsScreen> {
             label: const Icon(Icons.chevron_right_rounded),
             style: ElevatedButton.styleFrom(
               backgroundColor: modeColor,
-              foregroundColor: Colors.white,
+              foregroundColor: colorScheme.onPrimary,
               minimumSize: const Size(120, 48),
             ),
           ),
@@ -510,7 +511,7 @@ class _UserLevelQuestionsScreenState extends State<UserLevelQuestionsScreen> {
                         ),
                       ),
                       if (isLearn)
-                        const Icon(Icons.lightbulb_outline, color: Colors.amber, size: 20),
+                        const Icon(Icons.lightbulb_outline, color: AppColors.amber, size: 20),
                       FutureBuilder<bool>(
                         future: _dataRepo.isBookmarked((q['id'] ?? q['_id'])?.toString() ?? ""),
                         builder: (context, snapshot) {
@@ -566,9 +567,9 @@ class _UserLevelQuestionsScreenState extends State<UserLevelQuestionsScreen> {
 
             if (showAnswers) {
               if (isCorrect) {
-                tileColor = Colors.green.withOpacity(theme.brightness == Brightness.dark ? 0.2 : 0.1);
-                borderColor = Colors.green;
-                contentColor = theme.brightness == Brightness.dark ? Colors.greenAccent : Colors.green[800]!;
+                tileColor = AppColors.success.withOpacity(theme.brightness == Brightness.dark ? 0.2 : 0.1);
+                borderColor = AppColors.success;
+                contentColor = theme.brightness == Brightness.dark ? AppColors.successLight : AppColors.success;
               } else if (isUserSelected) {
                 tileColor = colorScheme.error.withOpacity(theme.brightness == Brightness.dark ? 0.2 : 0.1);
                 borderColor = colorScheme.error;
@@ -608,7 +609,7 @@ class _UserLevelQuestionsScreenState extends State<UserLevelQuestionsScreen> {
                           ),
                         ),
                       ),
-                      if (showAnswers && isCorrect) const Icon(Icons.check_circle_rounded, color: Colors.green),
+                      if (showAnswers && isCorrect) const Icon(Icons.check_circle_rounded, color: AppColors.success),
                       if (showAnswers && isUserSelected && !isCorrect) Icon(Icons.cancel_rounded, color: colorScheme.error),
                       if (!showAnswers && isUserSelected) Icon(Icons.check_circle_rounded, color: modeColor),
                     ],

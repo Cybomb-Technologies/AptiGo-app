@@ -3,6 +3,7 @@ import '../../../core/data_repository.dart';
 import '../../../core/api.dart';
 import '../../auth/user_login.dart';
 import 'change_password_screen.dart';
+import '../../../core/theme/app_colors.dart';
 
 class ProfileDetailsScreen extends StatefulWidget {
   final String userName;
@@ -60,7 +61,7 @@ class _ProfileDetailsScreenState extends State<ProfileDetailsScreen> {
           ),
           const Divider(),
           ListTile(
-            leading: const Icon(Icons.password, color: Colors.blue),
+            leading: const Icon(Icons.password, color: AppColors.info),
             title: const Text("Change Password"),
             subtitle: const Text("Update your login credentials"),
             trailing: const Icon(Icons.chevron_right),
@@ -76,12 +77,12 @@ class _ProfileDetailsScreenState extends State<ProfileDetailsScreen> {
           const SizedBox(height: 24),
           Text(
             "Danger Zone", 
-            style: theme.textTheme.labelLarge?.copyWith(color: Colors.red, fontWeight: FontWeight.bold)
+            style: theme.textTheme.labelLarge?.copyWith(color: colorScheme.error, fontWeight: FontWeight.bold)
           ),
           const Divider(),
           ListTile(
-            leading: const Icon(Icons.delete_forever, color: Colors.red),
-            title: const Text("Delete Account", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
+            leading: Icon(Icons.delete_forever, color: colorScheme.error),
+            title: Text("Delete Account", style: TextStyle(color: colorScheme.error, fontWeight: FontWeight.bold)),
             subtitle: const Text("Permanently remove all your data"),
             onTap: () {
               if (widget.userId != null) {
@@ -98,7 +99,7 @@ class _ProfileDetailsScreenState extends State<ProfileDetailsScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text("Delete Account?", style: TextStyle(color: Colors.red)),
+        title: Text("Delete Account?", style: TextStyle(color: Theme.of(context).colorScheme.error)),
         content: const SingleChildScrollView(
           child: Text(
             "This will permanently delete your account, progress, and all saved data. This action cannot be undone.",
@@ -137,8 +138,8 @@ class _ProfileDetailsScreenState extends State<ProfileDetailsScreen> {
               }
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red,
-              foregroundColor: Colors.white,
+              backgroundColor: Theme.of(context).colorScheme.error,
+              foregroundColor: Theme.of(context).colorScheme.onError,
             ),
             child: const Text("Delete Forever"),
           ),

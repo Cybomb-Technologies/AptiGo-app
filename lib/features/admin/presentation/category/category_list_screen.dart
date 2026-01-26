@@ -3,6 +3,7 @@ import '../../../../core/api.dart';
 import '../../../../core/widgets/premium_card.dart';
 import 'category_details_screen.dart';
 import 'create_category_screen.dart';
+import '../../../../core/theme/app_colors.dart';
 
 class CategoryListScreen extends StatefulWidget {
   const CategoryListScreen({super.key});
@@ -154,17 +155,7 @@ class _CategoryListScreenState extends State<CategoryListScreen> {
   }
 
   Color _getCategoryColor(int index) {
-    final colors = [
-      Colors.blue,
-      Colors.green,
-      Colors.orange,
-      Colors.purple,
-      Colors.red,
-      Colors.teal,
-      Colors.indigo,
-      Colors.pink,
-    ];
-    return colors[index % colors.length];
+    return AppColors.categoryAccents[index % AppColors.categoryAccents.length];
   }
 
   IconData _getCategoryIcon(int index) {

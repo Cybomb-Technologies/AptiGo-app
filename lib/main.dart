@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'core/data_repository.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/app_colors.dart';
 import 'core/theme/theme_controller.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
@@ -100,9 +101,9 @@ class FloatingThemeToggle extends StatelessWidget {
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surface.withOpacity(0.8),
           shape: BoxShape.circle,
-          boxShadow: [
+          boxShadow: const [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: AppColors.shadowColor,
               blurRadius: 8,
               spreadRadius: 2,
             )
@@ -111,7 +112,7 @@ class FloatingThemeToggle extends StatelessWidget {
         child: IconButton(
           icon: Icon(
             isDark ? Icons.light_mode : Icons.dark_mode,
-            color: isDark ? Colors.yellow : Colors.blueGrey,
+            color: isDark ? AppColors.themeToggleDark : AppColors.themeToggleLight,
           ),
           onPressed: () => ThemeController.toggleTheme(),
         ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../core/data_repository.dart';
 import '../../home/presentation/user_level_questions_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../core/theme/app_colors.dart';
 
 class BookmarksListScreen extends StatefulWidget {
   const BookmarksListScreen({super.key});
@@ -29,9 +30,9 @@ class _BookmarksListScreenState extends State<BookmarksListScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.bookmark_outline, size: 64, color: Colors.grey.shade400),
+                  Icon(Icons.bookmark_outline, size: 64, color: Theme.of(context).colorScheme.outlineVariant),
                   const SizedBox(height: 16),
-                  const Text("No bookmarked questions yet.", style: TextStyle(color: Colors.grey)),
+                  Text("No bookmarked questions yet.", style: TextStyle(color: Theme.of(context).colorScheme.outline)),
                 ],
               ),
             );
@@ -54,16 +55,16 @@ class _BookmarksListScreenState extends State<BookmarksListScreen> {
                         spacing: 8,
                         children: [
                           if (b['category'] != null)
-                             _buildBadge(b['category'], Colors.blue.shade100, Colors.blue.shade800),
+                             _buildBadge(b['category'], AppColors.infoLight, AppColors.info),
                           if (b['topic'] != null)
-                             _buildBadge(b['topic'], Colors.orange.shade100, Colors.orange.shade800),
+                             _buildBadge(b['topic'], AppColors.warningLight, AppColors.warning),
                           if (b['levelName'] != null)
-                             _buildBadge(b['levelName'], Colors.green.shade100, Colors.green.shade800),
+                             _buildBadge(b['levelName'], AppColors.successLight, AppColors.success),
                         ],
                       ),
                     ),
                     trailing: IconButton(
-                      icon: const Icon(Icons.delete_outline, color: Colors.red),
+                      icon: Icon(Icons.delete_outline, color: Theme.of(context).colorScheme.error),
                       onPressed: () async {
                         await _repo.toggleBookmark(Map<String, dynamic>.from(b));
                         setState(() {});

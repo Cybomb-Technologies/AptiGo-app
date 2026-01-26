@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/api.dart';
 import '../../../core/widgets/premium_card.dart';
+import '../../../core/theme/app_colors.dart';
 
 class AdminDashboard extends StatefulWidget {
   const AdminDashboard({super.key});
@@ -133,11 +134,11 @@ class _AdminDashboardState extends State<AdminDashboard> {
                 Expanded(
                   child: Column(
                     children: [
-                       _buildActionTile(context, "Clear App Cache", Icons.cleaning_services_rounded, Colors.orange),
+                       _buildActionTile(context, "Clear App Cache", Icons.cleaning_services_rounded, AppColors.brandOrange),
                        const SizedBox(height: 12),
-                       _buildActionTile(context, "System Logs", Icons.terminal_rounded, Colors.blueGrey),
+                       _buildActionTile(context, "System Logs", Icons.terminal_rounded, AppColors.themeToggleLight),
                        const SizedBox(height: 12),
-                       _buildActionTile(context, "Backup Database", Icons.cloud_upload_rounded, Colors.blue),
+                       _buildActionTile(context, "Backup Database", Icons.cloud_upload_rounded, AppColors.info),
                     ],
                   ),
                 ),
@@ -158,7 +159,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
           Icon(icon, color: color, size: 32),
           const SizedBox(height: 16),
           Text(value, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
-          Text(label, style: TextStyle(color: Colors.grey[600], fontSize: 14)),
+          Text(label, style: TextStyle(color: Theme.of(context).colorScheme.outline, fontSize: 14)),
         ],
       ),
     );

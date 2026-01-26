@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/api.dart';
 import '../../../../core/widgets/premium_card.dart';
 import 'level_questions_screen.dart';
+import '../../../../core/theme/app_colors.dart';
 
 class SubCategoryTopicsScreen extends StatefulWidget {
   final String categoryName;
@@ -98,7 +99,7 @@ class _SubCategoryTopicsScreenState extends State<SubCategoryTopicsScreen> {
                   if (mounted) {
                     Navigator.pop(context);
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text("Topic added successfully"), backgroundColor: Colors.green),
+                      const SnackBar(content: Text("Topic added successfully"), backgroundColor: AppColors.success),
                     );
                   }
                 }
@@ -110,7 +111,7 @@ class _SubCategoryTopicsScreenState extends State<SubCategoryTopicsScreen> {
 
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(errorMsg), backgroundColor: Colors.red),
+                    SnackBar(content: Text(errorMsg), backgroundColor: Theme.of(context).colorScheme.error),
                   );
                 }
               }
@@ -176,15 +177,16 @@ class _SubCategoryTopicsScreenState extends State<SubCategoryTopicsScreen> {
   }
 
   Widget _buildTopicList(String type) {
+    final colorScheme = Theme.of(context).colorScheme;
     if (_topics.isEmpty) {
       return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.topic_outlined, size: 64, color: Colors.grey.withOpacity(0.3)),
+            Icon(Icons.topic_outlined, size: 64, color: colorScheme.outline.withOpacity(0.3)),
             const SizedBox(height: 16),
             Text("No topics in $type yet.",
-                style: const TextStyle(color: Colors.grey, fontWeight: FontWeight.w500)),
+                style: TextStyle(color: colorScheme.outline, fontWeight: FontWeight.w500)),
           ],
         ),
       );
@@ -341,7 +343,7 @@ class _SubCategoryTopicsScreenState extends State<SubCategoryTopicsScreen> {
                   if (mounted) {
                     Navigator.pop(context);
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text("Level saved successfully!"), backgroundColor: Colors.green),
+                      const SnackBar(content: Text("Level saved successfully!"), backgroundColor: AppColors.success),
                     );
                   }
                 }
@@ -360,7 +362,7 @@ class _SubCategoryTopicsScreenState extends State<SubCategoryTopicsScreen> {
 
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text("Error: $errorMessage"), backgroundColor: Colors.red),
+                    SnackBar(content: Text("Error: $errorMessage"), backgroundColor: Theme.of(context).colorScheme.error),
                   );
                 }
               }
@@ -384,10 +386,10 @@ class _SubCategoryTopicsScreenState extends State<SubCategoryTopicsScreen> {
 
   Color _getIconColorForType(String type) {
     switch (type) {
-      case "Learn": return Colors.amber;
-      case "Practice": return Colors.blue;
-      case "Test": return Colors.red;
-      default: return Colors.grey;
+      case "Learn": return AppColors.amber;
+      case "Practice": return AppColors.info;
+      case "Test": return Theme.of(context).colorScheme.error;
+      default: return Theme.of(context).colorScheme.outline;
     }
   }
 

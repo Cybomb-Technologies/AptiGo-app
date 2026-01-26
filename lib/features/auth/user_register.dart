@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import '../../core/api.dart';
 import '../../core/data_repository.dart';
+import '../../core/theme/app_colors.dart';
 import '../main/presentation/user_main_screen.dart';
 
 class UserRegisterScreen extends StatefulWidget {
@@ -151,36 +152,28 @@ class _UserRegisterScreenState extends State<UserRegisterScreen> {
                   Widget logoSection = Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Container(
-                        padding: const EdgeInsets.all(20),
-                        decoration: BoxDecoration(
-                          color: colorScheme.secondaryContainer,
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: colorScheme.secondary.withOpacity(0.2),
-                              blurRadius: 20,
-                              offset: const Offset(0, 10),
-                            ),
-                          ],
-                        ),
-                        child: Icon(Icons.person_add_rounded, size: isLandscape ? 48 : 64, color: colorScheme.secondary),
+                      Image.asset(
+                        'assets/logo/apti_go_512x512.png',
+                        height: isLandscape ? 80 : 120,
+                        fit: BoxFit.contain,
                       ),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 16),
                       Text(
-                        "Join Us",
+                        "AptiGo",
                         textAlign: TextAlign.center,
-                        style: (isLandscape ? textTheme.headlineMedium : textTheme.headlineLarge)?.copyWith(
-                          color: colorScheme.onSurface,
+                        style: TextStyle(
+                          color: AppColors.brandOrange,
+                          fontSize: isLandscape ? 42 : 54,
                           fontWeight: FontWeight.bold,
-                          letterSpacing: -1,
+                          fontFamily: 'serif',
+                          height: 1.1,
                         ),
                       ),
                       const SizedBox(height: 8),
                       Text(
                         "Start your learning journey today",
                         textAlign: TextAlign.center,
-                        style: textTheme.bodyMedium?.copyWith(color: colorScheme.outline),
+                        style: textTheme.bodyMedium?.copyWith(color: colorScheme.onBackground),
                       ),
                     ],
                   );

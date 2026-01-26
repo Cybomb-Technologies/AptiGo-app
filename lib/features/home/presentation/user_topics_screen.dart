@@ -3,6 +3,7 @@ import '../../../core/api.dart';
 import '../../../core/data_repository.dart';
 import '../../../core/widgets/fade_in_animation.dart';
 import 'user_level_questions_screen.dart';
+import '../../../core/theme/app_colors.dart';
 
 class UserTopicsScreen extends StatefulWidget {
   final String categoryName;
@@ -183,11 +184,11 @@ class _UserTopicsScreenState extends State<UserTopicsScreen> {
                                     duration: const Duration(milliseconds: 300),
                                     decoration: BoxDecoration(
                                       color: isCompleted
-                                          ? Colors.green.withOpacity(0.1)
+                                          ? AppColors.success.withOpacity(0.1)
                                           : colorScheme.surfaceVariant.withOpacity(0.3),
                                       borderRadius: BorderRadius.circular(12),
                                       border: Border.all(
-                                        color: isCompleted ? Colors.green : colorScheme.outlineVariant.withOpacity(0.5),
+                                        color: isCompleted ? AppColors.success : colorScheme.outlineVariant.withOpacity(0.5),
                                         width: isCompleted ? 2 : 1,
                                       ),
                                     ),
@@ -201,13 +202,13 @@ class _UserTopicsScreenState extends State<UserTopicsScreen> {
                                                 levelName,
                                                 style: textTheme.labelLarge?.copyWith(
                                                   fontWeight: FontWeight.bold,
-                                                  color: isCompleted ? Colors.green[700] : colorScheme.onSurface,
+                                                  color: isCompleted ? AppColors.success : colorScheme.onSurface,
                                                 ),
                                               ),
                                               if (isCompleted)
                                                 Text(
                                                   "Completed",
-                                                  style: textTheme.labelSmall?.copyWith(color: Colors.green[600]),
+                                                  style: textTheme.labelSmall?.copyWith(color: AppColors.success),
                                                 ),
                                             ],
                                           ),
@@ -221,13 +222,13 @@ class _UserTopicsScreenState extends State<UserTopicsScreen> {
                                               child: Container(
                                                 padding: const EdgeInsets.all(4),
                                                 decoration: BoxDecoration(
-                                                  color: Colors.red.withOpacity(0.1),
+                                                  color: AppColors.error.withOpacity(0.1),
                                                   borderRadius: const BorderRadius.only(
                                                     topRight: Radius.circular(12),
                                                     bottomLeft: Radius.circular(8),
                                                   ),
                                                 ),
-                                                child: const Icon(Icons.close_rounded, size: 14, color: Colors.red),
+                                                child: const Icon(Icons.close_rounded, size: 14, color: AppColors.error),
                                               ),
                                             ),
                                           ),
@@ -235,7 +236,7 @@ class _UserTopicsScreenState extends State<UserTopicsScreen> {
                                           Positioned(
                                             bottom: 4,
                                             right: 4,
-                                            child: Icon(Icons.check_circle, size: 14, color: Colors.green[600]),
+                                            child: Icon(Icons.check_circle, size: 14, color: AppColors.success),
                                           ),
                                       ],
                                     ),

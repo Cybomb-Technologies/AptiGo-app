@@ -78,18 +78,18 @@ class UserTestResultScreen extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                   FadeInAnimation(
-                     delay: const Duration(milliseconds: 400),
-                     child: _buildStatItem(context, "Correct", correctAnswers, Colors.green),
-                   ),
-                   FadeInAnimation(
-                     delay: const Duration(milliseconds: 500),
-                     child: _buildStatItem(context, "Incorrect", incorrectAnswers, colorScheme.error),
-                   ),
-                   FadeInAnimation(
-                     delay: const Duration(milliseconds: 600),
-                     child: _buildStatItem(context, "Skipped", unanswered, Colors.orange),
-                   ),
+                    FadeInAnimation(
+                      delay: const Duration(milliseconds: 400),
+                      child: _buildStatItem(context, "Correct", correctAnswers, AppColors.success),
+                    ),
+                    FadeInAnimation(
+                      delay: const Duration(milliseconds: 500),
+                      child: _buildStatItem(context, "Incorrect", incorrectAnswers, colorScheme.error),
+                    ),
+                    FadeInAnimation(
+                      delay: const Duration(milliseconds: 600),
+                      child: _buildStatItem(context, "Skipped", unanswered, AppColors.warning),
+                    ),
                 ],
               ),
               const SizedBox(height: 40),
@@ -205,7 +205,7 @@ class _DonutChartPainter extends CustomPainter {
     // Correct Segment
     if (correct > 0) {
       double sweep = (correct / total) * 2 * pi;
-      paint.color = Colors.green;
+      paint.color = AppColors.success;
       canvas.drawArc(rect, startAngle, sweep, false, paint);
       startAngle += sweep;
     }
@@ -221,7 +221,7 @@ class _DonutChartPainter extends CustomPainter {
     // Unanswered Segment
     if (unanswered > 0) {
       double sweep = (unanswered / total) * 2 * pi;
-      paint.color = Colors.orange.withOpacity(0.5);
+      paint.color = AppColors.warning.withOpacity(0.5);
       canvas.drawArc(rect, startAngle, sweep, false, paint);
       startAngle += sweep;
     }
