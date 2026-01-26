@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:mongo_dart/mongo_dart.dart';
 import 'algorithms_questions_data.dart';
 import 'db_questions_data.dart';
@@ -13,9 +14,21 @@ import 'security_question_data.dart';
 import 'system_design_questions_data.dart';
 import 'cloud_question_data.dart';
 import 'webdev_question_data.dart';
+import 'config.dart';
 
 void main() async {
-  final db = await Db.create("mongodb://127.0.0.1:27017/aptitude");
+  final env = loadEnv();
+  final appEnv = env['APP_ENV']?.toLowerCase() ?? 'local';
+  final mongoUri = appEnv == 'production' || appEnv == 'live' 
+      ? env['MONGO_URI_LIVE'] 
+      : env['MONGO_URI_LOCAL'];
+
+  if (mongoUri == null || mongoUri.isEmpty) {
+    print("ERROR: MongoDB URI not found in .env");
+    return;
+  }
+
+  final db = await Db.create(mongoUri);
 
   try {
     await db.open();
