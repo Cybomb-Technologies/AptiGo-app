@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/api.dart';
 import '../../../../core/widgets/premium_card.dart';
 import 'user_results_screen.dart';
+import '../../../../core/theme/app_colors.dart';
 
 class UserListScreen extends StatefulWidget {
   const UserListScreen({super.key});
@@ -94,7 +95,7 @@ class _UserListScreenState extends State<UserListScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   decoration: BoxDecoration(
-                    color: (isAdmin ? Colors.blue : Colors.orange).withOpacity(0.1),
+                    color: (isAdmin ? AppColors.info : AppColors.brandOrange).withOpacity(0.1),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
@@ -102,14 +103,14 @@ class _UserListScreenState extends State<UserListScreen> {
                     style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
-                      color: isAdmin ? Colors.blue : Colors.orange,
+                      color: isAdmin ? AppColors.info : AppColors.brandOrange,
                     ),
                   ),
                 ),
               ],
             ),
             trailing: isAdmin
-                ? const Icon(Icons.verified_rounded, color: Colors.blue)
+                ? const Icon(Icons.verified_rounded, color: AppColors.info)
                 : IconButton(
                     icon: Icon(Icons.delete_outline_rounded, color: colorScheme.error),
                     onPressed: () => _confirmDelete(userId),
@@ -129,12 +130,12 @@ class _UserListScreenState extends State<UserListScreen> {
         actions: [
           TextButton(onPressed: () => Navigator.pop(context), child: const Text("Cancel")),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+            style: ElevatedButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.error),
             onPressed: () {
               Navigator.pop(context);
               _deleteUser(id);
             },
-            child: const Text("Delete", style: TextStyle(color: Colors.white)),
+            child: Text("Delete", style: TextStyle(color: Theme.of(context).colorScheme.onError)),
           ),
         ],
       ),

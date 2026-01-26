@@ -34,9 +34,9 @@ class PremiumCard extends StatelessWidget {
         color: gradient == null ? (color ?? colorScheme.surface) : null,
         boxShadow: [
           BoxShadow(
-            color: colorScheme.shadow.withOpacity(0.05),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
+            color: const Color(0xFF004E98).withOpacity(0.08),
+            blurRadius: 24,
+            offset: const Offset(0, 8),
           ),
         ],
       ),

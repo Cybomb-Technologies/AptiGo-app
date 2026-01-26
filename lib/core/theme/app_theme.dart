@@ -43,6 +43,30 @@ class AppTheme {
       inputDecorationTheme: _inputDecorationTheme(colorScheme),
       textTheme: _textTheme(colorScheme.onSurface),
       scaffoldBackgroundColor: colorScheme.background,
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: colorScheme.surface,
+        indicatorColor: AppColors.brandOrange.withOpacity(0.2),
+        iconTheme: MaterialStateProperty.resolveWith((states) {
+          if (states.contains(MaterialState.selected)) {
+            return const IconThemeData(color: AppColors.brandOrange);
+          }
+          return IconThemeData(color: colorScheme.onSurfaceVariant);
+        }),
+        labelTextStyle: MaterialStateProperty.resolveWith((states) {
+          if (states.contains(MaterialState.selected)) {
+            return const TextStyle(color: AppColors.brandOrange, fontWeight: FontWeight.bold);
+          }
+          return TextStyle(color: colorScheme.onSurfaceVariant);
+        }),
+      ),
+      navigationRailTheme: NavigationRailThemeData(
+        backgroundColor: colorScheme.surface,
+        indicatorColor: AppColors.brandOrange.withOpacity(0.2),
+        selectedIconTheme: const IconThemeData(color: AppColors.brandOrange),
+        unselectedIconTheme: IconThemeData(color: colorScheme.onSurfaceVariant),
+        selectedLabelTextStyle: const TextStyle(color: AppColors.brandOrange, fontWeight: FontWeight.bold),
+        unselectedLabelTextStyle: TextStyle(color: colorScheme.onSurfaceVariant),
+      ),
     );
   }
 
@@ -84,6 +108,30 @@ class AppTheme {
       inputDecorationTheme: _inputDecorationTheme(colorScheme),
       textTheme: _textTheme(colorScheme.onSurface),
       scaffoldBackgroundColor: colorScheme.background,
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: colorScheme.surface,
+        indicatorColor: AppColors.brandOrange.withOpacity(0.2),
+        iconTheme: MaterialStateProperty.resolveWith((states) {
+          if (states.contains(MaterialState.selected)) {
+            return const IconThemeData(color: AppColors.brandOrange);
+          }
+          return IconThemeData(color: colorScheme.onSurfaceVariant);
+        }),
+        labelTextStyle: MaterialStateProperty.resolveWith((states) {
+          if (states.contains(MaterialState.selected)) {
+            return const TextStyle(color: AppColors.brandOrange, fontWeight: FontWeight.bold);
+          }
+          return TextStyle(color: colorScheme.onSurfaceVariant);
+        }),
+      ),
+      navigationRailTheme: NavigationRailThemeData(
+        backgroundColor: colorScheme.surface,
+        indicatorColor: AppColors.brandOrange.withOpacity(0.2),
+        selectedIconTheme: const IconThemeData(color: AppColors.brandOrange),
+        unselectedIconTheme: IconThemeData(color: colorScheme.onSurfaceVariant),
+        selectedLabelTextStyle: const TextStyle(color: AppColors.brandOrange, fontWeight: FontWeight.bold),
+        unselectedLabelTextStyle: TextStyle(color: colorScheme.onSurfaceVariant),
+      ),
     );
   }
 
@@ -93,11 +141,13 @@ class AppTheme {
       centerTitle: true,
       backgroundColor: colorScheme.surface,
       foregroundColor: colorScheme.onSurface,
-      surfaceTintColor: Colors.transparent,
-      titleTextStyle: const TextStyle(
+      surfaceTintColor: AppColors.brandOrange,
+      scrolledUnderElevation: 3.0,
+      titleTextStyle: TextStyle(
         fontSize: 20,
         fontWeight: FontWeight.bold,
         letterSpacing: 0.5,
+        color: colorScheme.onSurface,
       ),
     );
   }
@@ -106,7 +156,7 @@ class AppTheme {
     return CardThemeData(
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(24),
         side: const BorderSide(color: Colors.transparent),
       ),
       margin: const EdgeInsets.only(bottom: 16),
@@ -131,7 +181,8 @@ class AppTheme {
         backgroundColor: colorScheme.primary,
         foregroundColor: colorScheme.onPrimary,
         minimumSize: const Size(double.infinity, 56),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         elevation: 0,
         textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
       ),
@@ -143,18 +194,18 @@ class AppTheme {
       filled: true,
       fillColor: colorScheme.surfaceVariant.withOpacity(0.3),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         borderSide: BorderSide.none,
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         borderSide: BorderSide.none,
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         borderSide: BorderSide(color: colorScheme.primary, width: 2),
       ),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
     );
   }
 }

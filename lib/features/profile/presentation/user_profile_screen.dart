@@ -8,6 +8,7 @@ import '../../../core/api.dart';
 import '../../../core/theme/theme_controller.dart';
 import 'profile_details_screen.dart';
 import 'bookmarks_list_screen.dart';
+import '../../../core/theme/app_colors.dart';
 
 class UserProfileScreen extends StatefulWidget {
   final String userName;
@@ -78,8 +79,8 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                   children: [
                     CircleAvatar(
                       radius: 35,
-                      backgroundColor: Colors.blue.shade100,
-                      child: Icon(Icons.person, size: 35, color: Colors.blue.shade800),
+                      backgroundColor: AppColors.infoLight,
+                      child: Icon(Icons.person, size: 35, color: AppColors.info),
                     ),
                     const SizedBox(width: 20),
                     Expanded(
@@ -122,8 +123,8 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                 if (!isGuest) ...[
                   ListTile(
                     leading: CircleAvatar(
-                      backgroundColor: Colors.blue.shade50,
-                      child: Icon(Icons.badge_outlined, color: Colors.blue.shade800),
+                      backgroundColor: AppColors.infoLight,
+                      child: Icon(Icons.badge_outlined, color: AppColors.info),
                     ),
                     title: const Text("Your Profile", style: TextStyle(fontWeight: FontWeight.bold)),
                     subtitle: const Text("View your personal details"),
@@ -279,7 +280,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                                       return ListTile(
                                           dense: true,
                                           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
-                                          leading: const Icon(Icons.check_circle_outline, size: 18, color: Colors.green),
+                                          leading: const Icon(Icons.check_circle_outline, size: 18, color: AppColors.success),
                                           title: Text(p['level'] ?? "Unknown Level"),
                                           subtitle: Text(date, style: const TextStyle(fontSize: 10)),
                                           trailing: Row(
@@ -287,7 +288,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                                               children: [
                                                   Text(p['score'] ?? "-", style: const TextStyle(fontWeight: FontWeight.bold)),
                                                   const SizedBox(width: 4),
-                                                  Text("(${double.parse(p['percentage']?.toString() ?? "0").toStringAsFixed(0)}%)", style: const TextStyle(fontSize: 10, color: Colors.grey)),
+                                                  Text("(${double.parse(p['percentage']?.toString() ?? "0").toStringAsFixed(0)}%)", style: TextStyle(fontSize: 10, color: Theme.of(context).colorScheme.outline)),
                                               ],
                                           ),
                                       );

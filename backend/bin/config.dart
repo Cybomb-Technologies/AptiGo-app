@@ -1,3 +1,43 @@
+import 'dart:io';
+
+// Helper to load .env manually
+
+// Helper to load .env manually
+Map<String, String> loadEnv() {
+  final env = <String, String>{};
+
+  // Try multiple possible locations for .env
+  final paths = [
+    '.env', // Current directory
+    '../.env', // Parent directory (if run from bin/)
+    '../../.env', // Two levels up (if run from backend/bin/)
+  ];
+
+  File? envFile;
+  for (var path in paths) {
+    final file = File(path);
+    if (file.existsSync()) {
+      envFile = file;
+      break;
+    }
+  }
+
+  if (envFile != null) {
+    print("DEBUG: Loading environment from ${envFile.absolute.path}");
+    final lines = envFile.readAsLinesSync();
+    for (var line in lines) {
+      line = line.trim();
+      if (line.isEmpty || line.startsWith('#')) continue;
+      final parts = line.split('=');
+      if (parts.length >= 2) {
+        env[parts[0].trim()] = parts.sublist(1).join('=').trim();
+      }
+    }
+  } else {
+    print("WARNING: No .env file found in expected locations: $paths");
+  }
+  return env;
+}
 
 // SMTP Configuration
 // ==================

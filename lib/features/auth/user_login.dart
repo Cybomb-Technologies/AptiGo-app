@@ -4,7 +4,8 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import '../../core/api.dart';
-import '../../core/data_repository.dart'; // Added
+import '../../core/data_repository.dart';
+import '../../core/theme/app_colors.dart';
 import '../admin/presentation/admin_main_screen.dart';
 import '../home/presentation/user_home_screen.dart';
 import '../main/presentation/user_main_screen.dart';
@@ -181,36 +182,28 @@ class _UserLoginScreenState extends State<UserLoginScreen> {
                   Widget logoSection = Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Container(
-                        padding: const EdgeInsets.all(20),
-                        decoration: BoxDecoration(
-                          color: colorScheme.primaryContainer,
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: colorScheme.primary.withOpacity(0.2),
-                              blurRadius: 20,
-                              offset: const Offset(0, 10),
-                            ),
-                          ],
-                        ),
-                        child: Icon(Icons.school_rounded, size: isLandscape ? 48 : 64, color: colorScheme.primary),
+                      Image.asset(
+                        'assets/logo/apti_go_512x512.png',
+                        height: isLandscape ? 80 : 120,
+                        fit: BoxFit.contain,
                       ),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 16),
                       Text(
-                        "Aptitude",
+                        "AptiGo",
                         textAlign: TextAlign.center,
-                        style: (isLandscape ? textTheme.headlineMedium : textTheme.headlineLarge)?.copyWith(
-                          color: colorScheme.primary,
+                        style: TextStyle(
+                          color: AppColors.brandOrange,
+                          fontSize: isLandscape ? 42 : 54,
                           fontWeight: FontWeight.bold,
-                          letterSpacing: -1,
+                          fontFamily: 'serif',
+                          height: 1.1,
                         ),
                       ),
                       const SizedBox(height: 8),
                       Text(
                         "Master your skills with ease",
                         textAlign: TextAlign.center,
-                        style: textTheme.bodyMedium?.copyWith(color: colorScheme.outline),
+                        style: textTheme.bodyMedium?.copyWith(color: colorScheme.onBackground),
                       ),
                     ],
                   );

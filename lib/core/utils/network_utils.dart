@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 class NetworkUtils {
   /// Flag to switch between production and development.
   /// Set this to [true] for production, [false] for local development.
-  static const bool isProduction = true;
+  static const bool isProduction = false;
 
   // Live production URL
   static const String _liveBaseUrl = 'https://aptigo.cybomb.com'; // Replace with actual live URL when available

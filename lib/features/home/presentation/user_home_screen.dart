@@ -65,116 +65,114 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
 
-    return Scaffold(
-      body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : RefreshIndicator(
-              onRefresh: _fetchData,
-              child: CustomScrollView(
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          FadeInAnimation(
-                            duration: const Duration(milliseconds: 500),
-                            child: Text(
-                              "Hello, ${widget.userName}!",
-                              style: textTheme.headlineMedium,
-                            ),
+    return _isLoading
+        ? const Center(child: CircularProgressIndicator())
+        : RefreshIndicator(
+            onRefresh: _fetchData,
+            child: CustomScrollView(
+              slivers: [
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        FadeInAnimation(
+                          duration: const Duration(milliseconds: 500),
+                          child: Text(
+                            "Hello, ${widget.userName}!",
+                            style: textTheme.headlineMedium,
                           ),
-                          const SizedBox(height: 4),
-                          FadeInAnimation(
-                            delay: const Duration(milliseconds: 200),
-                            duration: const Duration(milliseconds: 500),
-                            child: Text(
-                              _isSingleCategory
-                                  ? "Explore topics in $_singleCategoryName"
-                                  : "Pick a category to explore topics",
-                              style: textTheme.bodyMedium,
-                            ),
+                        ),
+                        const SizedBox(height: 4),
+                        FadeInAnimation(
+                          delay: const Duration(milliseconds: 200),
+                          duration: const Duration(milliseconds: 500),
+                          child: Text(
+                            _isSingleCategory
+                                ? "Explore topics in $_singleCategoryName"
+                                : "Pick a category to explore topics",
+                            style: textTheme.bodyMedium,
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
-                  SliverPadding(
-                    padding: const EdgeInsets.all(20),
-                    sliver: SliverGrid(
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: MediaQuery.of(context).size.width < 600 
-                            ? (MediaQuery.of(context).orientation == Orientation.portrait ? 2 : 3)
-                            : (MediaQuery.of(context).size.width < 1200 ? 3 : 4),
-                        crossAxisSpacing: 16,
-                        mainAxisSpacing: 16,
-                        childAspectRatio: 1.1,
-                      ),
-                      delegate: SliverChildBuilderDelegate(
-                        (context, index) {
-                          final item = _isSingleCategory ? _subCategories[index] : _categories[index];
-                          return FadeInAnimation(
-                            delay: Duration(milliseconds: 400 + (index * 100)),
-                            child: PremiumCard(
-                              margin: EdgeInsets.zero,
-                              padding: const EdgeInsets.all(16),
-                              onTap: () {
-                                if (_isSingleCategory) {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => UserTopicsScreen(
-                                        categoryName: _singleCategoryName,
-                                        subCategoryName: item['name'],
-                                      ),
-                                    ),
-                                  );
-                                } else {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => UserSubCategoryScreen(category: item),
-                                    ),
-                                  );
-                                }
-                              },
-                              title: '',
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.all(12),
-                                    decoration: BoxDecoration(
-                                      color: colorScheme.primaryContainer,
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: Icon(
-                                      _isSingleCategory ? Icons.folder_open_rounded : Icons.category_rounded,
-                                      color: colorScheme.primary,
-                                      size: 28,
+                ),
+                SliverPadding(
+                  padding: const EdgeInsets.all(20),
+                  sliver: SliverGrid(
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: MediaQuery.of(context).size.width < 600 
+                          ? (MediaQuery.of(context).orientation == Orientation.portrait ? 2 : 3)
+                          : (MediaQuery.of(context).size.width < 1200 ? 3 : 4),
+                      crossAxisSpacing: 16,
+                      mainAxisSpacing: 16,
+                      childAspectRatio: 1.1,
+                    ),
+                    delegate: SliverChildBuilderDelegate(
+                      (context, index) {
+                        final item = _isSingleCategory ? _subCategories[index] : _categories[index];
+                        return FadeInAnimation(
+                          delay: Duration(milliseconds: 400 + (index * 100)),
+                          child: PremiumCard(
+                            margin: EdgeInsets.zero,
+                            padding: const EdgeInsets.all(16),
+                            onTap: () {
+                              if (_isSingleCategory) {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => UserTopicsScreen(
+                                      categoryName: _singleCategoryName,
+                                      subCategoryName: item['name'],
                                     ),
                                   ),
-                                  const SizedBox(height: 16),
-                                  Text(
-                                    item['name'] ?? 'Unnamed',
-                                    textAlign: TextAlign.center,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: textTheme.labelLarge,
+                                );
+                              } else {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => UserSubCategoryScreen(category: item),
                                   ),
-                                ],
-                              ),
+                                );
+                              }
+                            },
+                            title: '',
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.all(12),
+                                  decoration: BoxDecoration(
+                                    color: colorScheme.primaryContainer,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Icon(
+                                    _isSingleCategory ? Icons.folder_open_rounded : Icons.category_rounded,
+                                    color: colorScheme.primary,
+                                    size: 28,
+                                  ),
+                                ),
+                                const SizedBox(height: 16),
+                                Text(
+                                  item['name'] ?? 'Unnamed',
+                                  textAlign: TextAlign.center,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: textTheme.labelLarge,
+                                ),
+                              ],
                             ),
-                          );
-                        },
-                        childCount: _isSingleCategory ? _subCategories.length : _categories.length,
-                      ),
+                          ),
+                        );
+                      },
+                      childCount: _isSingleCategory ? _subCategories.length : _categories.length,
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-    );
+          );
   }
 }

@@ -92,7 +92,20 @@ class _AdminMainScreenState extends State<AdminMainScreen> {
           Expanded(
             child: Scaffold(
               appBar: AppBar(
-                title: Text(_getAppBarTitle()),
+                centerTitle: false,
+                title: Row(
+                  children: [
+                    Image.asset(
+                      'assets/logo/apti_go_256x92.png',
+                      height: 24,
+                    ),
+                    const SizedBox(width: 12),
+                    Text(
+                      _getAppBarTitle(),
+                      style: const TextStyle(fontSize: 18),
+                    ),
+                  ],
+                ),
                 actions: [
                   IconButton(
                     icon: const Icon(Icons.logout),

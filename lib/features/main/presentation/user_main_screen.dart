@@ -122,13 +122,11 @@ class _UserMainScreenState extends State<UserMainScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(
-            "Aptitude",
-            style: TextStyle(
-              color: colorScheme.primary,
-              fontWeight: FontWeight.normal,
-              fontSize: 24,
-            ),
+          centerTitle: false,
+          title: Image.asset(
+            'assets/logo/apti_go_256x92.png',
+            height: 48,
+            fit: BoxFit.contain,
           ),
           actions: [
             Padding(
@@ -179,10 +177,6 @@ class _UserMainScreenState extends State<UserMainScreen> {
                 selectedIndex: _selectedIndex,
                 onDestinationSelected: _onItemTapped,
                 labelType: NavigationRailLabelType.all,
-                backgroundColor: colorScheme.surface,
-                indicatorColor: colorScheme.primaryContainer,
-                selectedIconTheme: IconThemeData(color: colorScheme.primary),
-                unselectedIconTheme: IconThemeData(color: colorScheme.outline),
                 destinations: const [
                   NavigationRailDestination(
                     icon: Icon(Icons.home_outlined),
