@@ -39,7 +39,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
         });
       }
     } catch (e) {
-      debugPrint("ERROR: Loading Admin Stats: $e");
+     // debugPrint("ERROR: Loading Admin Stats: $e");
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);

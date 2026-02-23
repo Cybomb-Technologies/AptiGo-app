@@ -62,7 +62,7 @@ class _UserTopicsScreenState extends State<UserTopicsScreen> {
         _isLoading = false;
       });
     } catch (e) {
-      print("Error loading topics: $e");
+      //print("Error loading topics: $e");
       setState(() => _isLoading = false);
     }
   }
